@@ -158,3 +158,11 @@ This review is a bounded record, not a complete literature survey. It does not p
 related attack exists, and it does not exhaust recent cryptanalysis of MQ, MinRank, code-based,
 lattice-based, or multivariate schemes. Before any candidate gate is reconsidered, a dedicated
 literature and attack review with current primary sources is required.
+
+## 11. Batch 3.1 extension
+
+Batch 3 expands the prior-art screen for future C04 discovery in
+`docs/research/C04_PRIOR_ART_REVIEW.md`. That document adds verified lattice/LWE,
+tensor/multilinear complexity, and quantum-model references, and lists unverified leads that
+require primary-source follow-up before any C04 candidate is proposed. It makes no novelty claim
+and does not define C04.
