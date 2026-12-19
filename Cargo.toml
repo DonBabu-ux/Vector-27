@@ -1,0 +1,64 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/vector27-core",
+    "crates/vector27-math",
+    "crates/vector27-random",
+    "crates/vector27-lab",
+    "crates/vector27-problems",
+    "crates/vector27-attacks",
+    "crates/vector27-baselines",
+    "crates/vector27-kem-exp",
+    "crates/vector27-sign-exp",
+    "crates/vector27-verify",
+    "crates/vector27-bench",
+]
+default-members = [
+    "crates/vector27-core",
+    "crates/vector27-math",
+    "crates/vector27-random",
+    "crates/vector27-lab",
+    "crates/vector27-problems",
+    "crates/vector27-attacks",
+    "crates/vector27-baselines",
+    "crates/vector27-kem-exp",
+    "crates/vector27-sign-exp",
+    "crates/vector27-verify",
+    "crates/vector27-bench",
+]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "BSL-1.0"
+publish = false
+
+[workspace.dependencies]
+vector27-core = { path = "crates/vector27-core" }
+vector27-math = { path = "crates/vector27-math" }
+vector27-random = { path = "crates/vector27-random" }
+vector27-lab = { path = "crates/vector27-lab" }
+vector27-problems = { path = "crates/vector27-problems" }
+vector27-attacks = { path = "crates/vector27-attacks" }
+vector27-baselines = { path = "crates/vector27-baselines" }
+vector27-kem-exp = { path = "crates/vector27-kem-exp" }
+vector27-sign-exp = { path = "crates/vector27-sign-exp" }
+
+criterion = { version = "0.7.0", default-features = false, features = ["html_reports"] }
+hex = "0.4.3"
+proptest = "1.7.0"
+rand = "0.8.5"
+rand_chacha = "0.3.1"
+rand_core = "0.6.4"
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+sha2 = "0.10.9"
+subtle = "2.6.1"
+thiserror = "2.0.12"
+
+[profile.release]
+debug = 1
+lto = "thin"
+overflow-checks = true

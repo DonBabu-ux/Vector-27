@@ -1,0 +1,17 @@
+[package]
+name = "vector27-lab"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Reproducible experiment metadata, fixtures, and statistical records for AETHERYX"
+build = "build.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+vector27-core.workspace = true
+vector27-math.workspace = true
+vector27-random.workspace = true

@@ -1,0 +1,160 @@
+# Prior Art and Provenance
+
+**Status:** Literature and standards record for Batch 0–2. This is not a systematic review.  
+**Label:** `RESEARCH ONLY`
+
+## 1. Purpose
+
+This document records the established mathematics and standards that bound the novelty of
+VECTOR-27. It exists to prevent mistaking standard linear algebra, multivariate cryptography,
+matrix factorization, or standardized post-quantum schemes for new VECTOR-27 results.
+
+**No novelty claim is made for any mathematical primitive or candidate relation in Batch 0–2.**
+The contribution of this batch is the research organization, testable laboratory, negative
+control, and honest audit.
+
+## 2. Standards and standardized baselines
+
+### FIPS 203 — ML-KEM
+
+- **Citation:** National Institute of Standards and Technology, *Module-Lattice-Based
+  Key-Encapsulation Mechanism Standard*, FIPS 203 (2024). DOI `10.6028/NIST.FIPS.203`.
+  <https://csrc.nist.gov/pubs/fips/203/final>
+- **Relation to VECTOR-27:** comparison baseline only. ML-KEM is a standardized module-lattice
+  KEM; it is never a VECTOR-27 invention. Object sizes recorded in `vector27-baselines`:
+  ML-KEM-512/768/1024 public keys 800/1184/1568 bytes, secret keys 1632/2400/3168 bytes,
+  ciphertexts 768/1088/1568 bytes, shared secret 32 bytes.
+
+### FIPS 204 — ML-DSA
+
+- **Citation:** National Institute of Standards and Technology, *Module-Lattice-Based Digital
+  Signature Standard*, FIPS 204 (2024). DOI `10.6028/NIST.FIPS.204`.
+  <https://csrc.nist.gov/pubs/fips/204/final>
+- **Relation to VECTOR-27:** comparison baseline only. Object sizes: ML-DSA-44/65/87 public keys
+  1312/1952/2592 bytes, secret keys 2560/4032/4896 bytes, signatures 2420/3309/4627 bytes.
+
+### FIPS 205 — SLH-DSA
+
+- **Citation:** National Institute of Standards and Technology, *Stateless Hash-Based Digital
+  Signature Standard*, FIPS 205 (2024). DOI `10.6028/NIST.FIPS.205`.
+  <https://csrc.nist.gov/pubs/fips/205/final>
+- **Relation to VECTOR-27:** comparison baseline only. Object sizes for the SHA2 and SHAKE
+  parameter sets are recorded in `vector27-baselines`; signatures range from 7856 bytes
+  (128s) to 49856 bytes (256f).
+
+### NIST SP 800-208 — LMS and XMSS
+
+- **Citation:** National Institute of Standards and Technology, *Recommendation for Stateful
+  Hash-Based Signature Schemes*, NIST Special Publication 800-208 (2020). DOI
+  `10.6028/NIST.SP.800-208`. <https://csrc.nist.gov/pubs/sp/800/208/final>
+- **Relation to VECTOR-27:** comparison baseline for stateful hash-based signatures. State
+  management is part of the security model.
+
+### Other comparison records
+
+- **Classic McEliece:** binary Goppa-code code-based KEM specification, <https://classic.mceliece.org/>.
+  Recorded as `ResearchConstruction`; versioned specification numbers must be cited before any
+  comparison.
+- **HQC:** structured quasi-cyclic code-based KEM specification, <https://hqc.laas.fr/>. Recorded
+  as `ResearchConstruction`; Sizes are left unpopulated rather than guessed.
+- **UOV:** unbalanced Oil and Vinegar multivariate signature family, <https://www.uovsig.org/>.
+  Recorded as `ResearchConstruction`; no NIST FIPS status is claimed.
+
+## 3. Multivariate quadratic systems and algebraic attacks
+
+- **Courtois, Klimov, Patarin, Shamir (2000).** "Efficient Algorithms for Solving Overdefined
+  Systems of Multivariate Polynomial Equations." EUROCRYPT 2000, LNCS 1807, pp. 392–407. DOI
+  `10.1007/3-540-45539-6_27`. Introduces and analyses the XL algorithm for overdefined quadratic
+  systems.
+- **Faugère (1999).** "A new efficient algorithm for computing Gröbner bases (F4)." *Journal of
+  Pure and Applied Algebra* 139(1–3), pp. 61–88. DOI `10.1016/S0022-4049(99)00005-5`.
+- **Faugère (2002).** "A new efficient algorithm for computing Gröbner bases without reduction to
+  zero (F5)." ISSAC 2002, pp. 75–83. DOI `10.1145/780506.780516`.
+
+**Implication for C02.** C02 is a quadratic map over `F_{2^61-1}` with a public base target and a
+hidden root used only as a Newton starting point. The public relation is a multivariate quadratic
+system. Degree-two linearization is implemented only as a base attack; it does not include
+higher-degree XL relations, and the analysis does not establish polynomial-time solvability or
+insolvability at cryptographic dimensions. The relation is therefore `PROPOSED`/`UNKNOWN` as a
+hardness assumption, not a new primitive.
+
+## 4. Matrix rank, MinRank, and low-rank factorization
+
+- **Buss, Frandsen, Shallit (1999).** "The Computational Complexity of Some Problems of Linear
+  Algebra." *Journal of Computer and System Sciences* 58(3), pp. 572–596. DOI
+  `10.1006/jcss.1998.1608`. Studies the complexity of matrix-rank problems, including minimum
+  rank over substitutions (MinRank-type problems).
+- **Eckart and Young (1936).** "The Approximation of One Matrix by Another of Lower Rank."
+  *Psychometrika* 1(3), pp. 211–218. DOI `10.1007/BF02288367`. Classical low-rank approximation.
+- **Golub and Van Loan (2013).** *Matrix Computations*, 4th edition, Johns Hopkins University
+  Press. Standard reference for rank-revealing factorizations and Gaussian elimination.
+
+**Implication for C03.** Writing `A = U V^T` is a standard rank factorization. Gaussian elimination
+computes such factors in polynomial time; the public rank is visible. The relation overlaps
+MinRank-style algebraic problems, and accepting any valid factor pair prevents identifying a
+specific hidden witness distribution. C03 is recorded as `UNKNOWN` overlap with known mathematics,
+not a novel hardness assumption.
+
+## 5. Linear algebra and the dual-frame negative control
+
+**Implication for C01.** The equation `A X B = C` with invertible square `A` and `B` is solved by
+`X = A^{-1} C B^{-1}`. This is elementary matrix algebra. The public solver in
+`vector27-problems` and its test provide a concrete counterexample to any hardness claim for the
+current family; C01 is retained as a `DISPROVEN` negative control.
+
+## 6. Newton's method and finite-field iteration
+
+- **Kelley (2003).** *Solving Nonlinear Equations with Newton's Method*. SIAM, Fundamentals of
+  Algorithms. DOI `10.1137/1.9780898718898`.
+
+**Implication for C02.** Newton iteration for `F(x) = T` uses the Jacobian and a linear solve. This
+is standard numerical/algebraic technique. Over a finite field, the usual real-analysis
+convergence theorems do not apply; convergence must be checked for the instance. The
+secret-assisted operation in C02 is a toy experiment, not proven to converge or to offer an
+asymptotic advantage.
+
+## 7. Quantum algorithms
+
+- **Grover (1996).** "A fast quantum mechanical algorithm for database search." STOC '96, pp.
+  212–219. DOI `10.1145/237814.237866`.
+- **Shor (1997).** "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on
+  a Quantum Computer." *SIAM Journal on Computing* 26(5), pp. 1484–1509. DOI
+  `10.1137/S0097539795293172`.
+
+**Implication.** The workspace uses only the idealized Grover query-order scaling
+`O(sqrt(N))` in `vector27-attacks::quantum`, with explicit caveats about oracle cost, error
+correction, data loading, and verification. No claim is made that any VECTOR-27 candidate is
+quantum-resistant. Shor's algorithms are relevant context for why standardized PQC baselines
+avoid factoring/discrete-log assumptions; they are not applied to any VECTOR-27 candidate.
+
+## 8. Field arithmetic, hashing, and pseudorandomness
+
+- The prime `2^61 - 1` is the Mersenne prime `M61`; finite-field arithmetic modulo it is standard.
+- SHA-256 (FIPS 180-4) is used for research artifact digests and domain separation; it is not a
+  VECTOR-27 construction.
+- ChaCha20 is used as a deterministic laboratory PRNG; it is not used to generate production keys.
+- These components are established technology and are implemented transparently rather than
+  claimed as contributions.
+
+## 9. Provenance status table
+
+| Topic | Prior art status | VECTOR-27 use | Claim status |
+| --- | --- | --- | --- |
+| `Fp61` arithmetic | Standard finite-field arithmetic | Laboratory field | `ESTABLISHED` |
+| Polynomial/matrix algorithms | Standard linear algebra and computer algebra | Laboratory primitives and C01 solver | `ESTABLISHED` |
+| Dual-frame solver | Elementary matrix inversion | C01 negative control | `PROVEN` (elementary derivation) |
+| MQ solving and XL/Gröbner | Published cryptanalysis | C02 related problem and base linearization | `ESTABLISHED` |
+| MinRank / low-rank factorization | Published linear-algebra and cryptography literature | C03 overlap | `ESTABLISHED` |
+| Newton iteration | Standard nonlinear solver | C02 toy secret-assisted operation | `ESTABLISHED` |
+| FIPS 203/204/205 | NIST standards | Comparison metadata only | `ESTABLISHED` |
+| ML-KEM/ML-DSA/SLH-DSA sizes | Standard values transcribed | Baseline metadata | `ESTABLISHED` |
+| Classical McEliece/HQC/UOV | Published specifications | Descriptive baselines only | `ESTABLISHED` (specification exists; not implemented here) |
+| Candidate hardness for C02/C03 | No surviving reduction or proof | Research question | `PROPOSED` / `UNKNOWN` |
+| VECTOR-27 KEM or signature | None exists | Construction gated | `UNKNOWN` / not instantiated |
+
+## 10. Limitations of this review
+
+This review is a bounded record, not a complete literature survey. It does not prove that no
+related attack exists, and it does not exhaust recent cryptanalysis of MQ, MinRank, code-based,
+lattice-based, or multivariate schemes. Before any candidate gate is reconsidered, a dedicated
+literature and attack review with current primary sources is required.

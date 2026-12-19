@@ -1,0 +1,22 @@
+[package]
+name = "vector27-attacks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Classical and quantum attack-analysis framework for AETHERYX candidates"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+vector27-core.workspace = true
+vector27-math.workspace = true
+vector27-problems.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+vector27-core.workspace = true
+vector27-lab.workspace = true
+vector27-random.workspace = true

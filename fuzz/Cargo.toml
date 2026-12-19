@@ -1,0 +1,28 @@
+[package]
+name = "vector27-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1.0.140"
+vector27-lab = { path = "../crates/vector27-lab" }
+vector27-problems = { path = "../crates/vector27-problems" }
+
+[[bin]]
+name = "local_inversion_instance"
+path = "fuzz_targets/local_inversion_instance.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "experiment_record"
+path = "fuzz_targets/experiment_record.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,19 @@
+[package]
+name = "vector27-problems"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Formal candidate problem and hardness-game models for VECTOR-27 research"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+vector27-core.workspace = true
+vector27-math.workspace = true
+vector27-random.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

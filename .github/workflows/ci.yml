@@ -1,0 +1,38 @@
+name: AETHERYX research checks
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  research-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        working-directory: AETHERYX
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        working-directory: AETHERYX
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        working-directory: AETHERYX
+        run: cargo test --workspace --no-fail-fast
+      - name: Benchmark target compile
+        working-directory: AETHERYX
+        run: cargo bench -p vector27-bench --no-run
+      - name: Workspace manifest
+        working-directory: AETHERYX
+        run: cargo run --quiet -p vector27-verify --bin vector27-verify | head -n 20
+      - name: Smoke experiment
+        working-directory: AETHERYX
+        run: cargo run -p vector27-attacks --example batch02_smoke -- results/ci-smoke.jsonl

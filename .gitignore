@@ -1,0 +1,8 @@
+/target/
+**/*.profraw
+**/*.profdata
+/fuzz/target/
+/fuzz/artifacts/
+/results/
+*.bench.json
+.DS_Store
