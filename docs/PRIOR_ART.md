@@ -166,3 +166,16 @@ Batch 3 expands the prior-art screen for future C04 discovery in
 tensor/multilinear complexity, and quantum-model references, and lists unverified leads that
 require primary-source follow-up before any C04 candidate is proposed. It makes no novelty claim
 and does not define C04.
+
+## 12. Batch 3.2 extension
+
+Batch 3.2 performs a bounded primary-source follow-up for selected B3.1 gaps and records C04
+candidate-discovery tracks in `docs/research/V27-DSR-C04.md`. Verified follow-up anchors include
+Berlekamp-McEliece-van Tilborg (1978, DOI `10.1109/TIT.1978.1055873`), Stern (1988, DOI
+`10.1007/BFb0019850`), Lee-Brickell (1988, DOI `10.1007/3-540-45961-8_25`), Finiasz-Sendrier
+(2009, DOI `10.1007/978-3-642-10366-7_6`), Peters (2010, DOI `10.1007/978-3-642-12929-2_7`), and
+Kipnis-Shamir (1999, DOI `10.1007/3-540-48405-1_2`). No C04 candidate was selected; C04-A/B are
+rejected as overlap-dominated and C04-C remains unresolved/high-overlap-risk. Novelty remains
+`UNASSESSED` where B3.1 gaps remain open (noncommutative cryptanalysis, tensor-isomorphism/MCE,
+complete code-based/MQ-signature ledgers, broader average-case complexity). No proof, security,
+quantum-resistance, or construction claim is made.
