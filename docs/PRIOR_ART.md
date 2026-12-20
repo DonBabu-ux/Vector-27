@@ -179,3 +179,22 @@ rejected as overlap-dominated and C04-C remains unresolved/high-overlap-risk. No
 `UNASSESSED` where B3.1 gaps remain open (noncommutative cryptanalysis, tensor-isomorphism/MCE,
 complete code-based/MQ-signature ledgers, broader average-case complexity). No proof, security,
 quantum-resistance, or construction claim is made.
+
+## 13. Batch 3.3 extension
+
+Batch 3.3 performs a bounded prior-art closure pass for the remaining B3.1/B3.2 gaps and records
+the result in `docs/research/V27-DSR-B3.3-PRIOR_ART_CLOSURE.md`. It verifies additional
+primary-source DOI/Crossref records (and limited ePrint abstract metadata) for ISD lineage
+(Prange 1962, MMT 2011, BJMM 2012/ePrint 2012/026, May-Ozerov 2015, Peters F_q ISD 2010,
+Finiasz-Sendrier 2009, Bernstein Grover-vs-McEliece 2010, Bernstein-Lange-Peters ePrint 2008/318),
+structured multivariate/MQ cautions (Kipnis-Shamir 1999, Rainbow Ding-Schmidt 2005,
+Chen-Hashimoto-Miura-Takagi 2014), rank/tensor cautions (Buss-Frandsen-Shallit 1999, Hillar-Lim
+2013), and average-case anchors (Ajtai 1996, Regev 2009). The pass is metadata/abstract-bounded,
+not a full-text proof audit.
+
+**B3.3 disposition (unchanged):** C01 DISPROVEN, C02 PROPOSED/UNRESOLVED, C03 UNKNOWN/UNRESOLVED,
+C04-A REJECTED, C04-B REJECTED, C04-C UNRESOLVED/NOT SELECTED. No candidate promoted; no
+registry/manifest/code change; no KEM/signature instantiation. Remaining gaps (modern
+ISD/code-equivalence/MCE/tensor-isomorphism full-text ledgers, noncommutative cryptanalysis,
+algebraic-variety-specific constructions, broader average-case framework, modern multivariate
+signature cryptanalysis) remain open and block novelty claims.
