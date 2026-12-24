@@ -198,3 +198,55 @@ registry/manifest/code change; no KEM/signature instantiation. Remaining gaps (m
 ISD/code-equivalence/MCE/tensor-isomorphism full-text ledgers, noncommutative cryptanalysis,
 algebraic-variety-specific constructions, broader average-case framework, modern multivariate
 signature cryptanalysis) remain open and block novelty claims.
+
+## 14. Batch 3.4 extension
+
+Batch 3.4 performs targeted prior-art gap closure A–F and five-territory mathematical
+exploration, recorded in
+`docs/research/V27-DSR-B3.4-MATHEMATICAL_FOUNDATION_EXPLORATION.md` (toy checks in
+`docs/research/b34_small_scale_checks.py`).
+
+**Full-text verified primary sources (new in B3.4):**
+
+- J. A. Grochow, Y. Qiao, G. Tang, "Average-Case Algorithms for Testing Isomorphism of
+  Polynomials, Algebras, and Multilinear Forms", *J. Groups, Complexity, Cryptology* 14(1),
+  2022, pp. 1:1–1:22, DOI `10.46298/jgcc.2022.14.1.9431` (arXiv `2012.01085`): Theorem 1.1
+  gives, for constant degree $d \ge 3$, a $q^{O(n)}$ average-case polynomial-isomorphism algorithm for all but $1/q^{\Omega(n)}$
+  fraction of inputs; Theorem 1.2 shows alternating trilinear form equivalence (ATFE) is
+  polynomial-time equivalent to symmetric trilinear form equivalence and TI-complete.
+- T. Li, Y. Li, Y. Qiao, D. Tao, Y. Wang, "On the average-case complexity landscape for
+  Tensor-Isomorphism-complete problems over finite fields", arXiv `2604.00591v2` (Nov 2026):
+  Theorems 1.1–1.4 give randomized polynomial-time average-case algorithms for algebra
+  isomorphism and matrix code conjugacy on $1/\Theta(q)$ fraction, 4-tensor isomorphism on
+  $1/\mathrm{poly}(q)$ fraction, and orthogonal 3-tensor isomorphism on $1-1/\mathrm{poly}(n)$
+  fraction; §1.3 states that $1/\Theta(q)$-fraction polynomial-time algorithms for
+  $U\otimes V\otimes W$ and $U\wedge U\wedge U$ remain open.
+
+**Abstract/metadata verified anchors (new in B3.4, full-text not audited):** Sendrier 2000
+(code equivalence, DOI `10.1109/18.850662`); Beullens ePrint `2020/801` (LESS); Biasse-Micheli
+ISIT 2023 (permutation-CE search-to-decision, DOI `10.1109/isit54713.2023.10206940`);
+Couvreur-Levrat ePrint `2025/596` (MCE hull algorithm); D'Alconzo ePrint `2023/396`;
+Gilchrist et al. ePrint `2024/337` (low-rank-point TI orbits); Ko-Lee-Cheon CRYPTO 2000
+(DOI `10.1007/3-540-44598-6_10`); Cheon-Jun CRYPTO 2003
+(DOI `10.1007/978-3-540-45146-4_13`); Hughes-Tannenbaum ePrint `2003/102`; Shpilrain ePrint
+`2003/123`; Tsaban ePrint `2005/264`; Kotov et al. ePrint `2018/491`; Tobias PKC 2003
+(DOI `10.1007/3-540-36288-6_13`); Lee et al. ASIACRYPT 2004
+(DOI `10.1007/978-3-540-30539-2_27`, correcting the B3.3 S25 venue line); Grochow-Qiao
+arXiv `1907.00309`; Ji-Qiao-Song-Yun ePrint `2019/687`; Ran-Samardjiska-Trimoska ePrint
+`2024/364`; Narayanan-Qiao-Tang ePrint `2024/368`; Narayanan ePrint `2025/708`; Cox-Little-O'Shea
+(2025, DOI `10.1007/978-3-031-91841-4`); Pébereau ePrint `2024/219`; Beullens ePrint `2022/214`;
+Levin 1986 (DOI `10.1137/0215020`); Impagliazzo-Levin FOCS 1990
+(DOI `10.1109/fscs.1990.89604`); Feigenbaum-Fortnow 1993 (DOI `10.1137/0222061`);
+Bogdanov-Trevisan 2006 (DOI `10.1137/s0097539705446974`).
+
+**B3.4 disposition (unchanged prior classifications):** three mathematical foundation problems
+`V27-MF01` (strong-key ATFE orbit inversion), `V27-MF02` (degenerate-moment affine congruence of
+zero-dimensional varieties), and `V27-MF03` (hidden-grading sparse polynomial map inversion,
+oracle variant) are defined for evaluation only, with `UNKNOWN` hardness, no novelty claim, no
+reduction, and explicit sampling/representation defects. Noncommutative module-action problems,
+nondegenerate-moment affine congruence (reduced to orthogonal 3-TI), and coefficient-public
+hidden-grading maps (reduced to MQ) are rejected with explicit reductions/lemmas. C01 DISPROVEN,
+C02 PROPOSED/UNRESOLVED, C03 UNKNOWN/UNRESOLVED, C04-A REJECTED, C04-B REJECTED, C04-C
+UNRESOLVED/NOT SELECTED remain unchanged. No candidate promoted, instantiated, or added to the
+registry/manifest; no Rust source changed; KEM/SIG remain `not_instantiated`. No novelty, proof,
+security, quantum-resistance, or benchmark-backed advantage claim is made.
