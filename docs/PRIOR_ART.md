@@ -250,3 +250,50 @@ C02 PROPOSED/UNRESOLVED, C03 UNKNOWN/UNRESOLVED, C04-A REJECTED, C04-B REJECTED,
 UNRESOLVED/NOT SELECTED remain unchanged. No candidate promoted, instantiated, or added to the
 registry/manifest; no Rust source changed; KEM/SIG remain `not_instantiated`. No novelty, proof,
 security, quantum-resistance, or benchmark-backed advantage claim is made.
+
+## 15. Batch 3.5 extension
+
+Batch 3.5 adversarially attacks the three B3.4 evaluation problems and assesses their
+defensibility as computational-hardness foundations; recorded in
+`docs/research/V27-DSR-B3.5-CANDIDATE_ELIMINATION_AND_HARDNESS_ASSESSMENT.md` with reproducible
+checks in `docs/research/b35_adversarial_checks.py` (B3.4 `E1`/`E2`/`E3` reproduced by import,
+without modifying `b34_small_scale_checks.py`).
+
+**Prior-art anchors used (all established in B3.3/B3.4; no new literature claim):**
+
+- Full-text verified: Grochow–Qiao–Tang 2022 (DOI `10.46298/jgcc.2022.14.1.9431`, Thms 1.1–1.2:
+  ATFE is TI-complete; `q^{O(n)}` average-case polynomial isomorphism on all but
+  `1/q^{Ω(n)}` fraction); Li–Li–Qiao–Tao–Wang arXiv `2604.00591v2` (Thms 1.1–1.4:
+  poly(`n, log q`) average-case algorithms on `1/Θ(q)`–`1-1/poly(n)` fractions for
+  algebra isomorphism, matrix code conjugacy, 4-TI and orthogonal 3-TI).
+- Abstract/metadata verified only (ePrint full texts blocked by Cloudflare challenge):
+  C4 ePrint `2024/364` (ALTEQ invariant/algebraic attacks, >20 bits below NIST-I),
+  C5 ePrint `2024/368` (TI invariants + quantum cubic variants),
+  C6 ePrint `2025/708` (strong keys / hyperdeterminant),
+  D1 Cox–Little–O'Shea 2025 (DOI `10.1007/978-3-031-91841-4`),
+  D2 ePrint `2024/219` (singular points of UOV/VOX),
+  F1 ePrint `2022/214`, F2 ePrint `2024/219`.
+- Standard classical techniques applied in B3.5 checks: Sylvester's law / canonical forms of
+  symmetric bilinear forms over `F_p`; classical Pfaffian adjugate identity
+  `adj(A) = pf(A) pf(A)^T` for skew-symmetric `A` (the submaximal Pfaffian covariant is
+  invariant theory, **not** a new mathematical result); colored graph isomorphism encoding of
+  affine congruence; Ben-Or/Tiwari–Prony sparse polynomial interpolation over `F_q` for
+  `q > d`; Berlekamp–Massey linear recurrence. These are established methods, not VECTOR-27
+  inventions.
+
+**B3.5 disposition (unchanged prior classifications):** `V27-MF01` (strong-key ATFE orbit
+inversion), `V27-MF02` (degenerate-moment affine congruence of zero-dimensional varieties), and
+`V27-MF03` (hidden-grading sparse polynomial map inversion, `P3-orc`) are all **REJECTED** as
+defensible hardness foundations. MF01: ATFE/TI prior art, unmet strong-key sampler, Pfaffian
+covariant/rank-locus and contraction-rank distinguishers, large average-case polynomial-time
+algorithm fractions. MF02: proven reductions to colored GI and (nondegenerate) orthogonal 3-TI;
+degenerate moments expose a canonical radical flag and parabolic stabilizer with exact toy
+recovery, plus a zero-error `O(n^3)` rank distinguisher and rank-drop projection. MF03:
+`P3-pub` rejected by R2; `P3-orc` collapses by exact sparse interpolation (`2s` oracle
+queries/output) to `P3-pub`; hidden grading is not identifiable from the recovered map; no
+support-hiding oracle representation is compatible with public evaluation. No `V27-MF04` is
+created; no cross-candidate reduction from a standard hard problem is established. C01
+DISPROVEN, C02 PROPOSED/UNRESOLVED, C03 UNKNOWN/UNRESOLVED, C04-A REJECTED, C04-B REJECTED,
+C04-C UNRESOLVED/NOT SELECTED are preserved. Registry/manifest/attack templates/requirements
+and Rust sources are unchanged; KEM/SIG remain `not_instantiated`. No novelty, proof, security,
+post-quantum security, or superiority over ML-KEM/HQC claim is made. B3.6 is not started.
