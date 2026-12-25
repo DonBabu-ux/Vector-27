@@ -297,3 +297,68 @@ DISPROVEN, C02 PROPOSED/UNRESOLVED, C03 UNKNOWN/UNRESOLVED, C04-A REJECTED, C04-
 C04-C UNRESOLVED/NOT SELECTED are preserved. Registry/manifest/attack templates/requirements
 and Rust sources are unchanged; KEM/SIG remain `not_instantiated`. No novelty, proof, security,
 post-quantum security, or superiority over ML-KEM/HQC claim is made. B3.6 is not started.
+
+## 16. Batch 3.6 extension — fresh mathematical territories (prior-art verification ledger)
+
+Batch 3.6 opens eight fresh mathematical territories T1–T8 independently of B3.4/B3.5 algebraic
+objects (no revival or reparameterization of `V27-MF01`–`V27-MF03`), records prior art with
+explicit verification-depth labels, and attacks each territory adversarially. Full record:
+`docs/research/V27-DSR-B3.6-FRESH_MATHEMATICAL_DIRECTION_DISCOVERY.md`; reproducible toy checks:
+`docs/research/b36_territory_checks.py` (12 checks G1a–G8b, `12/12` passing).
+
+**New primary sources verified in B3.6 (24 records: 1 `FULL-TEXT VERIFIED`,
+7 `ABSTRACT VERIFIED`, 15 `METADATA ONLY`, 1 `NOT VERIFIED` excluded lead):**
+
+- `FULL-TEXT VERIFIED`: Lackenby, arXiv `1604.00290v3` (DOI `10.48550/arXiv.1604.00290`) —
+  Thm 1.1 Knottedness ∈ NP; Thm 1.3 Classical knot genus ∈ NP; Thm 1.5 Thurston norm ∈ NP;
+  Thm 1.8 Knottedness in 3-manifolds ∈ `NP ∩ coNP`; Cor. 1.2 NP-completeness would imply
+  `NP = coNP`; Thm 1.4 conditional barrier. **Does not establish** unknot recognition ∈ P,
+  NP-completeness (argues against it), or cryptographic hardness.
+- `ABSTRACT VERIFIED`: Pitt & Warmuth 1993 (`10.1145/138027.138042`, no `opt^k` poly-time
+  approximation of minimum consistent DFA unless `P≠NP`; no active-query lower bound);
+  Hass–Lagarias–Pippenger 1999 (`10.1145/301970.301971`, UNKNOTTING ∈ NP, knot genus ∈ PSPACE);
+  Scott & Short 2014 (`10.2140/agt.2014.14.2431`, homeomorphism algorithms for closed geometric
+  3-manifolds); Babai STOC '16 (`10.1145/2897518.2897542`, GI/SI/CI quasipolynomial; does not prove GI ∈ P);
+  Shamir 1979 (`10.1145/359168.359176`, `(k,n)` threshold sharing; information-theoretic only);
+  Blum–Kalai–Wasserman 2003 (`10.1145/792538.792543`, subexponential LPN learning, poly for
+  `O(log n log log n)` relevant bits; does not prove LPN hardness at cryptographic dimensions);
+  Jerrum & Sinclair 1989 (`10.1137/0218077`, FPRAS for dense and almost-all sparse permanent via
+  rapidly mixing chain; rapid mixing is an algorithmic tool, not a hardness source).
+- `METADATA ONLY` (bibliographic record verified; theorem text not audited here): Angluin 1987
+  (`10.1016/0890-5401(87)90052-6`); Gold 1978 (`10.1016/s0019-9958(78)90562-4`);
+  Moore 1990 (`10.1103/physrevlett.64.2354`); Voorhees 1988 (`10.1007/bf01223374`);
+  Williams 1973 (`10.2307/1970908`); Kim & Roush 1999 (`10.2307/120975`, ERA 1997
+  `10.1090/s1079-6762-97-00032-2`); Massey 1969 (`10.1109/TIT.1969.1054260`, BM algorithm
+  verified constructively by check G3b); Shannon 1949 (`10.1002/j.1538-7305.1949.tb00928.x`);
+  Candès & Tao 2006 (`10.1109/tit.2006.885507`); Viterbi 1967 (`10.1109/TIT.1967.1054010`);
+  Forney 1974 (`10.1016/s0019-9958(74)90870-5`); Baum & Petrie 1966
+  (`10.1214/aoms/1177699147`); Alon–Krivelevich–Sudakov 1998
+  (`10.1002/(sici)1098-2418(199810/12)13:3/4<457::aid-rsa14>3.0.co;2-w`); Friedgut 1999
+  (`10.1090/s0894-0347-99-00305-7`); Lovász 1980 (`10.1016/0095-8956(80)90066-0`, matroid
+  matching); Dyer & Frieze 1988 (`10.1137/0217060`, #P-hard polyhedron volume).
+- `NOT VERIFIED` (excluded lead, used as evidence nowhere): recalled 2D CA predecessor
+  NP-completeness attribution; bibliographic lookup did not confirm authors/title/DOI.
+
+**Reused B3.3/B3.4 anchors (not re-audited):** Grochow–Qiao–Tang 2022 and Li–Li–Qiao–Tao–Wang
+2026 (`FULL-TEXT VERIFIED`), Impagliazzo–Levin 1990 (`METADATA ONLY`), Grover 1996 / Shor 1997
+(`METADATA ONLY`).
+
+**B3.6 disposition:** T1 dynamical systems/discrete evolution (DFA, 1D CA) =
+`KNOWN PROBLEM / NOT ORIGINAL`; T2 combinatorial topology/discrete geometry = `REJECTED`;
+T3 nonlinear dynamical/symbolic systems (SFT, FSR) = `KNOWN PROBLEM / NOT ORIGINAL`;
+T4 information-theoretic reconstruction = `KNOWN PROBLEM / NOT ORIGINAL`;
+T5 discrete probability/stochastic processes = `KNOWN PROBLEM / NOT ORIGINAL`;
+T6 justified combinations (transducer + noisy channel) = `REJECTED`;
+T7 finite geometries/designs/matroids = `REJECTED`;
+T8 average-case CSP/planted optimization = `KNOWN PROBLEM / NOT ORIGINAL`.
+Aggregate: 6 `KNOWN PROBLEM / NOT ORIGINAL`, 2 `REJECTED`, 0 `PROVISIONAL RESEARCH CANDIDATE`,
+no `V27-MF04`, no cross-candidate hardness reduction, no viable foundation found. Decisive
+algorithmic breaks include observation-table DFA recovery (G1a), de Bruijn predecessor DP (G1b),
+polynomial homology invariants (G2), zeta/word-count filter and Berlekamp–Massey (G3a/G3b),
+exact Shamir threshold with no sub-threshold computational gap (G4), Viterbi/Markov DP (G5a/G5b),
+exact product-trellis MAP for the justified composition (G6), Fano quadrangle canonical
+labelling (G7), and elementary DPLL/greedy recovery on planted toy CSPs (G8a/G8b).
+C01 DISPROVEN, C02 PROPOSED/UNRESOLVED, C03 UNKNOWN/UNRESOLVED, C04-A REJECTED, C04-B REJECTED,
+C04-C UNRESOLVED/NOT SELECTED are preserved. Registry/manifest/attack templates/requirements
+and Rust sources are unchanged; KEM/SIG remain `not_instantiated`. No novelty, proof, security,
+post-quantum security, or superiority over ML-KEM/HQC claim is made. B3.7 is not started.
